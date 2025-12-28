@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background-color: #EAEDED;
+}
+
+/* Header Styling */
+.cart-header {
+    background-color: #131921;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-content img {
+    width: 100px;
+    cursor: pointer;
+    margin-right: 20px;
+}
+
+.header-search {
+    display: flex;
+    flex-grow: 1;
+    max-width: 600px;
+    height: 35px;
+}
+
+.header-search input {
+    width: 100%;
+    border: none;
+    padding-left: 10px;
+    border-radius: 4px 0 0 4px;
+}
+
+.header-search button {
+    background-color: #febd69;
+    border: none;
+    width: 45px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+/* Layout Wrapper */
+.cart-wrapper {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+    gap: 20px;
+}
+
+/* Left Section */
+.cart-left-section {
+    flex: 3;
+    background-color: white;
+    padding: 20px;
+}
+
+.cart-header-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 10px;
+}
+
+.cart-header-title h1 {
+    font-size: 28px;
+    font-weight: 400;
+}
+
+/* Item Styling */
+.cart-item {
+    display: flex;
+    padding: 20px 0;
+    border-bottom: 1px solid #DDD;
+}
+
+.item-img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.item-details {
+    flex: 1;
+    padding: 0 20px;
+}
+
+.item-details h3 {
+    color: #007185;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.stock-text {
+    color: #007600;
+    font-size: 12px;
+}
+
+.item-price {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.item-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 15px;
+    color: #007185;
+    font-size: 12px;
+}
+
+.item-actions span {
+    cursor: pointer;
+}
+
+.item-actions span:hover {
+    text-decoration: underline;
+    color: #C45500;
+}
+
+/* Right Section */
+.cart-right-section {
+    flex: 1;
+}
+
+.checkout-card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.subtotal-text {
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.amazon-btn {
+    width: 100%;
+    background-color: #FFD814;
+    border: 1px solid #FCD200;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.amazon-btn:hover {
+    background-color: #F7CA00;
+}
+
+.free-delivery span {
+    font-size: 12px;
+}

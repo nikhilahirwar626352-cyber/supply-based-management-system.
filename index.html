@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Amazon.in Clone | Professional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: #e3e6e6; }
+
+        /* Header Styles */
+        header { background-color: #131921; color: white; }
+        .navbar { display: flex; align-items: center; padding: 10px 20px; gap: 15px; }
+        .nav-logo img { width: 100px; padding-top: 10px; cursor: pointer; }
+        
+        .nav-search { display: flex; flex: 1; height: 40px; border-radius: 4px; overflow: hidden; }
+        .search-input { flex: 1; border: none; padding-left: 10px; font-size: 15px; outline: none; }
+        .search-icon { background: #febd69; width: 45px; display: flex; align-items: center; justify-content: center; color: #333; cursor: pointer; }
+
+        /* Login/Sign-in Link Style */
+        .nav-link { 
+            padding: 5px 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+        .nav-link:hover { border: 1px solid white; }
+
+        .nav-right { display: flex; gap: 20px; font-size: 12px; align-items: center; }
+        .nav-second { font-size: 14px; font-weight: bold; display: block; }
+
+        .panel { background-color: #232f3e; color: white; display: flex; align-items: center; padding: 8px 20px; gap: 15px; font-size: 14px; }
+
+        /* Hero Section */
+        .hero-section {
+            height: 400px;
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0), rgba(227,230,230,1)), url('https://m.media-amazon.com/images/I/61lwJy4B8PL._SX3000_.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Shop Grid */
+        .shop-section { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 20px; 
+            padding: 0 20px 40px; 
+            margin-top: -150px; 
+            max-width: 1500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .box { 
+            background: white; 
+            padding: 20px; 
+            z-index: 2; 
+            display: flex; 
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f8f8;
+            margin-bottom: 15px;
+        }
+        /* Products Layout */
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Ek line mein fit karega */
+    gap: 20px;
+    padding: 20px;
+    background-color: #eaeded; /* Amazon light grey background */
+}
+
+/* Individual Product Card */
+.product-card {
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 4px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Hover karne par thoda upar uthega */
+}
+
+/* PHOTO KI STYLE (Sabse important) */
+.product-card img {
+    width: 100%;            /* Card ki poori width lega */
+    height: 200px;          /* Ek fixed height */
+    object-fit: contain;    /* Photo stretch nahi hogi, box mein fit rahegi */
+    margin-bottom: 15px;
+}
+
+/* Product Text Styling */
+.product-info h3 {
+    font-size: 16px;
+    color: #0f1111;
+    margin-bottom: 8px;
+    height: 40px;           /* Do lines ke liye fixed height */
+    overflow: hidden;       /* Zyada bada naam chhup jayega */
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #B12704;         /* Amazon Red/Orange color */
+    margin-bottom: 10px;
+}
+
+.add-btn {
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    border-radius: 20px;
+    padding: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.add-btn:hover {
+    background-color: #f7ca00;
+}
+.image-wrapper {
+    width: 100%;
+    height: 180px; /* Fixed height for consistency */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.product-card img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Isse image cutegi nahi aur box mein fit rahegi */
+}
+        .product-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .price-tag { font-size: 18px; font-weight: bold; color: #B12704; margin-bottom: 8px; }
+        .box h2 { font-size: 18px; font-weight: bold; margin-bottom: 15px; height: 50px; overflow: hidden; }
+        .box a { color: #007185; text-decoration: none; font-size: 13px; font-weight: 500; }
+    </style>
+    
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="nav-logo" onclick="window.location.href='index.html'">
+            <img src="https://pngimg.com/uploads/amazon/amazon_PNG11.png">
+        </div>
+        
+        <div class="nav-search">
+            <input type="text" placeholder="Search Amazon.in" class="search-input">
+            <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-link" onclick="window.location.href='login.html'">
+                <p>Hello, Sign in</p>
+                <span class="nav-second">Account & Lists</span>
+            </div>
+
+            <div class="nav-link" onclick="window.location.href='supplier-auth.html'">
+                <p>Returns</p>
+                <span class="nav-second">Supplier Portal</span>
+            </div>
+
+            <div class="nav-link" onclick="window.location.href='cart.html'">
+                <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+                <span class="nav-second">Cart</span>
+            </div>
+        </div>
+    </div>
+    <div class="panel">
+        <p><i class="fa-solid fa-bars"></i> All</p>
+        <p>Bestsellers</p>
+        <p>Mobiles</p>
+        <p>Electronics</p>
+        <p>Home & Kitchen</p>
+        <p>Fashion</p>
+    </div>
+</header>
+
+<div class="hero-section"></div>
+
+<div class="shop-section" id="marketPlace">
+    <div class="box" onclick="addToCart('Luxury Home Decor', 999, 'Decor', 'Ceramic', 'Pune')">
+        <h2>Headphones</h2>
+        <div class="image-container">
+            <img src="download (1).jpg" class="product-img">
+        </div>
+        <p class="price-tag">Starting ₹99</p>
+        <a href="#">Explore more</a>
+    </div>
+
+    
+
+    <div class="box" onclick="addToCart('Smart Laptop', 45000, 'Electronics', 'Silicon', 'Bangalore')">
+        <h2>Up to 45% off | Laptops</h2>
+        <div class="image-container">
+            <img src="download (2).jpg" class="product-img">
+        </div>
+        <p class="price-tag">Deal of the day</p>
+        <a href="#">See all deals</a>
+    </div>
+
+    <div class="box" onclick="addToCart('Cleaning Essentials', 249, 'Home', 'Natural', 'Delhi')">
+        <h2>Clothes</h2>
+        <div class="image-container">
+            <img src="download (3).jpg" class="product-img">
+        </div>
+        
+        <p class="price-tag">Budget Store</p>
+        <a href="#">See more</a>
+    </div>
+    <div class="box" onclick="addToCart('Cleaning Essentials', 249, 'Home', 'Natural', 'Delhi')">
+        <h2>Glasses</h2>
+        <div class="image-container">
+            <img src="download (4).jpg" class="product-img">
+        </div>
+        
+        <p class="price-tag">Budget Store</p>
+        <a href="#">See more</a>
+    </div>
+   
+</div>
+<div id="products-grid" class="products-container"></div>
+<script>
+    function loadSupplierItems() {
+        let supplies = JSON.parse(localStorage.getItem('marketItems')) || [];
+        let container = document.getElementById('marketPlace');
+
+        supplies.forEach(item => {
+            container.innerHTML += `
+                <div class="box" onclick="addToCart('${item.name}', ${item.price}, 'Supplier', '${item.source}', '${item.unit}')">
+                    <h2>${item.name}</h2>
+                    <div class="image-container">
+                        <img src="https://m.media-amazon.com/images/I/61B0+79vSGL._AC_SL1500_.jpg" class="product-img">
+                    </div>
+                    <p class="price-tag">₹${item.price}</p>
+                    <a href="#">View Traceability Info</a>
+                </div>`;
+        });
+    }
+
+    function addToCart(name, price, type, source, unit) {
+        let orders = JSON.parse(localStorage.getItem('customerOrders')) || [];
+        let newOrder = {
+            orderID: "AMZ-" + Math.floor(Math.random() * 900000),
+            pName: name,
+            pPrice: price,
+            history: [
+                { stage: "Sourcing", detail: source, status: "Done" },
+                { stage: "Manufacturing", detail: unit, status: "Done" },
+                { stage: "Quality", detail: "Verified", status: "Done" },
+                { stage: "Shipping", detail: "Processing", status: "Pending" }
+            ]
+        };
+        orders.push(newOrder);
+        localStorage.setItem('customerOrders', JSON.stringify(orders));
+        window.location.href = 'cart.html';
+    }
+
+    window.onload = loadSupplierItems;
+</script>
+<script src="index.js"></script>
+
+</body>
+</html>

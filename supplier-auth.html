@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supplier Portal - Login/Signup</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eaeded; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 350px; }
+        .logo { width: 100px; display: block; margin: 0 auto 20px; }
+        h2 { text-align: center; margin-bottom: 20px; font-size: 22px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .btn { width: 100%; padding: 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .login-btn { background: #ffd814; border: 1px solid #a88734; }
+        .toggle-link { text-align: center; margin-top: 15px; font-size: 14px; color: #0066c0; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon" class="logo">
+    <h2 id="auth-title">Supplier Sign-In</h2>
+    
+    <div id="auth-form">
+        <input type="text" id="supEmail" placeholder="Email or Mobile">
+        <input type="password" id="supPass" placeholder="Password">
+        <button class="btn login-btn" onclick="handleAuth()">Continue</button>
+    </div>
+
+    <p class="toggle-link" id="toggle-text" onclick="toggleMode()">New Supplier? Create your account</p>
+</div>
+
+<script>
+    let isLoginMode = true;
+
+    function toggleMode() {
+        isLoginMode = !isLoginMode;
+        document.getElementById('auth-title').innerText = isLoginMode ? "Supplier Sign-In" : "Create Supplier Account";
+        document.getElementById('toggle-text').innerText = isLoginMode ? "New Supplier? Create your account" : "Already a supplier? Sign-In";
+    }
+
+    function handleAuth() {
+        let email = document.getElementById('supEmail').value;
+        let pass = document.getElementById('supPass').value;
+        if(!email || !pass) return alert("Fields cannot be empty");
+
+        let suppliers = JSON.parse(localStorage.getItem('registeredSuppliers')) || [];
+
+        if (isLoginMode) {
+            let found = suppliers.find(s => s.email === email && s.pass === pass);
+            if (found) {
+                sessionStorage.setItem('currentSupplier', JSON.stringify(found));
+                alert("Login Successful!");
+                window.location.href = 'supplier.html';
+            } else {
+                alert("Invalid Credentials!");
+            }
+        } else {
+            if(suppliers.some(s => s.email === email)) return alert("Email already registered!");
+            suppliers.push({ email, pass });
+            localStorage.setItem('registeredSuppliers', JSON.stringify(suppliers));
+            alert("Account Created! Now please login.");
+            toggleMode();
+        }
+    }
+</script>
+</body>
+</html>

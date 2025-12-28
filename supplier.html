@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Supplier - Register Supply</title>
+    <style>
+        body { font-family: Arial; padding: 30px; background: #f4f7f7; }
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .form-container { background: white; padding: 25px; border-radius: 8px; width: 400px; margin-bottom: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn { background: #232f3e; color: white; border: none; padding: 10px; width: 100%; cursor: pointer; border-radius: 4px; }
+        .btn:hover { background: #37475a; }
+        .logout-btn { background: #d9534f; color: white; padding: 8px 15px; border: none; cursor: pointer; border-radius: 4px; }
+        table { width:100%; background:white; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #232f3e; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>Supplier Dashboard</h2>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="form-container">
+        <h3>Register New Supply</h3>
+        <input type="text" id="sName" placeholder="Product Name (e.g. Smart Watch)">
+        <input type="number" id="sPrice" placeholder="Price (₹)">
+        <input type="text" id="sSource" placeholder="Raw Material Source">
+        <input type="text" id="sUnit" placeholder="Manufacturing Unit">
+        <button class="btn" onclick="addSupply()">Add to Marketplace</button>
+    </div>
+
+    <h3>Your Listed Inventory</h3>
+    <table id="stockTable">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Source</th>
+                <th>Factory Unit</th>
+            </tr>
+        </thead>
+        <tbody id="inventoryBody"></tbody>
+    </table>
+
+    <script>
+        // 1. Auth Check (Sabse pehle check karein)
+        let loggedInSupplier = JSON.parse(sessionStorage.getItem('currentSupplier'));
+        if (!loggedInSupplier) {
+            alert("Access Denied! Please login first.");
+            window.location.href = 'supplier-auth.html';
+        }
+
+        // 2. Add Supply Function
+        function addSupply() {
+            let name = document.getElementById('sName').value;
+            let price = document.getElementById('sPrice').value;
+            let source = document.getElementById('sSource').value;
+            let unit = document.getElementById('sUnit').value;
+
+            if(!name || !price || !source || !unit) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            let supplies = JSON.parse(localStorage.getItem('marketSupplies')) || [];
+            
+            let newProduct = {
+                name: name,
+                price: price,
+                source: source,
+                unit: unit,
+                supplierEmail: loggedInSupplier.email, // Track kisne add kiya
+                id: Date.now()
+            };
+
+            supplies.push(newProduct);
+            localStorage.setItem('marketSupplies', JSON.stringify(supplies));
+            
+            alert("Product listed successfully!");
+            
+            // Clear inputs
+            document.getElementById('sName').value = '';
+            document.getElementById('sPrice').value = '';
+            document.getElementById('sSource').value = '';
+            document.getElementById('sUnit').value = '';
+
+            loadInventory();
+        }
+
+        // 3. Load Data into Table
+        function loadInventory() {
+            let supplies = JSON.parse(localStorage.getItem('marketSupplies')) || [];
+            let inventoryBody = document.getElementById('inventoryBody');
+            
+            if(supplies.length === 0) {
+                inventoryBody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>No products added yet.</td></tr>";
+                return;
+            }
+
+            inventoryBody.innerHTML = supplies.map(s => `
+                <tr>
+                    <td>**${s.name}**</td>
+                    <td>₹${s.price}</td>
+                    <td>${s.source}</td>
+                    <td>${s.unit}</td>
+                </tr>
+            `).join('');
+        }
+
+        // 4. Logout Function
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'supplier-auth.html';
+        }
+
+        // Initialize table on load
+        loadInventory();
+    </script>
+</body>
+</html>

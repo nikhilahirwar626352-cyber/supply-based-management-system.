@@ -1,0 +1,12 @@
+[
+  {"title": "Apple iPhone 15", "price": 72999, "image": "images/p1.jpg", "category": "Electronics"},
+  {"title": "Samsung Galaxy S24", "price": 124999, "image": "images/p2.jpg", "category": "Electronics"},
+  {"title": "Noise Smartwatch", "price": 1499, "image": "images/p3.jpg", "category": "Wearables"},
+  {"title": "Sony Headphones", "price": 29990, "image": "images/p4.jpg", "category": "Audio"},
+  {"title": "HP Laptop", "price": 32490, "image": "images/p5.jpg", "category": "Laptops"},
+  {"title": "OnePlus Phone", "price": 17999, "image": "images/p6.jpg", "category": "Electronics"},
+  {"title": "Boat Speaker", "price": 1599, "image": "images/p7.jpg", "category": "Audio"},
+  {"title": "Kindle E-reader", "price": 13999, "image": "images/p8.jpg", "category": "E-readers"},
+  {"title": "Wireless Mouse", "price": 599, "image": "images/p9.jpg", "category": "Accessories"},
+  {"title": "Power Bank", "price": 2149, "image": "images/p10.jpg", "category": "Accessories"}
+]
